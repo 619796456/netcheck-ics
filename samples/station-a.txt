@@ -1,0 +1,34 @@
+sysname Station-A
+vlan batch 10 20
+interface GigabitEthernet0/0/1
+ description TO-NEIGHBOR-1
+ ip address 10.0.1.1 255.255.255.252
+#
+interface GigabitEthernet0/0/2
+ description TO-NEIGHBOR-2
+ ip address 10.0.2.1 255.255.255.252
+#
+interface GigabitEthernet0/0/3
+ description TO-NEIGHBOR-3
+ ip address 10.0.3.1 255.255.255.252
+#
+interface GigabitEthernet0/0/4
+ description TO-NEIGHBOR-4
+ ip address 10.0.4.1 255.255.255.252
+#
+stelnet server enable
+ssh server acl 2000
+snmp-agent group v3 netcheck privacy
+info-center loghost 10.0.0.10
+ntp-service unicast-server 10.0.0.11
+password-control complexity minimum-length 8
+password-control aging 90
+password-control lockout 5
+header login information "Unauthorized access prohibited, operations recorded"
+local-user sysadmin password cipher $1$xxxx
+local-user auditor password cipher $1$yyyy
+local-user operator1 password cipher $1$zzzz
+user-interface vty 0 4
+ protocol inbound ssh
+ idle-timeout 5
+return

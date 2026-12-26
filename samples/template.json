@@ -1,0 +1,7 @@
+{
+  "expected_links": 4,
+  "required_services": ["ssh", "snmp_v3", "syslog", "ntp"],
+  "forbidden_services": ["telnet", "http", "snmp_community"],
+  "expected_vlans": ["10", "20"],
+  "require_description": true
+}
